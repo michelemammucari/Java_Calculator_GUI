@@ -5,16 +5,17 @@ import java.awt.event.ActionListener;
 
 public class Calculator {
     JFrame frame = new JFrame();
-    private JButton somma;
-    private JButton moltiplicazione;
-    private JButton sottrazione;
-    private JButton divisione;
-    private JTextField tf1;
-    private JTextField tf2;
-    private JTextField tf3;
-    private JPanel rootpanel;
+    private final JButton somma = new JButton("+");
+    private final JButton moltiplicazione = new JButton("*");
+    private final JButton sottrazione = new JButton("-");
+    private final JButton divisione = new JButton("%");
+    private final JTextField tf1 = new JTextField(11);
+    private final JTextField tf2 = new JTextField(11);
+    private final JTextField tf3 = new JTextField(11);
+    private final JPanel rootpanel = new JPanel(new GridBagLayout());
 
     public Calculator(){
+        buildLayout();
         frame.setTitle("Calculator");
         frame.setSize(350,300);
         rootpanel.setBackground(Color.BLACK); //commento
@@ -73,5 +74,25 @@ public class Calculator {
                 tf3.setText(result);
             }
         });
+    }
+
+    private void buildLayout() {
+        addToGrid(tf1, 0, 0, 1);
+        addToGrid(tf2, 0, 1, 1);
+        addToGrid(tf3, 0, 2, 1);
+        addToGrid(somma, 1, 0, 1);
+        addToGrid(sottrazione, 2, 0, 1);
+        addToGrid(moltiplicazione, 1, 1, 2);
+        addToGrid(divisione, 2, 1, 2);
+    }
+
+    private void addToGrid(JComponent component, int column, int row, int rowSpan) {
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = column;
+        c.gridy = row;
+        c.gridheight = rowSpan;
+        c.weightx = 1;
+        c.weighty = 1;
+        rootpanel.add(component, c);
     }
 }
