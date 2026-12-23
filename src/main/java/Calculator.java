@@ -1,7 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class Calculator {
     JFrame frame = new JFrame();
@@ -20,60 +18,17 @@ public class Calculator {
         frame.setSize(350,300);
         rootpanel.setBackground(Color.BLACK); //commento
 
-        somma.addActionListener(new ActionListener() {      //pulsante somma
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s1 = tf1.getText();
-                String s2 = tf2.getText();
-                double n1 = Double.parseDouble(s1);
-                double n2 = Double.parseDouble(s2);
-                double sum = 0.0;
-                sum = n1 + n2;
-                String result = String.valueOf(sum);
-                tf3.setText(result);
-            }
-        });
         frame.add(rootpanel);
-        sottrazione.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s1 = tf1.getText();
-                String s2 = tf2.getText();
-                double n1 = Double.parseDouble(s1);
-                double n2 = Double.parseDouble(s2);
-                double sum = 0.0;
-                sum = n1 - n2;
-                String result = String.valueOf(sum);
-                tf3.setText(result);
-            }
-        });
-        moltiplicazione.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s1 = tf1.getText();
-                String s2 = tf2.getText();
-                double n1 = Double.parseDouble(s1);
-                double n2 = Double.parseDouble(s2);
-                double sum = 0.0;
-                sum = n1 * n2;
-                String result = String.valueOf(sum);
-                tf3.setText(result);
-            }
-        });
+        somma.addActionListener(e -> calculate(Operation.ADD));
+        sottrazione.addActionListener(e -> calculate(Operation.SUBTRACT));
+        moltiplicazione.addActionListener(e -> calculate(Operation.MULTIPLY));
+        divisione.addActionListener(e -> calculate(Operation.DIVIDE));
+    }
 
-        divisione.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s1 = tf1.getText();
-                String s2 = tf2.getText();
-                double n1 = Double.parseDouble(s1);
-                double n2 = Double.parseDouble(s2);
-                double sum = 0.0;
-                sum = n1 / n2;
-                String result = String.valueOf(sum);
-                tf3.setText(result);
-            }
-        });
+    private void calculate(Operation operation) {
+        double n1 = Double.parseDouble(tf1.getText());
+        double n2 = Double.parseDouble(tf2.getText());
+        tf3.setText(String.valueOf(operation.apply(n1, n2)));
     }
 
     private void buildLayout() {
