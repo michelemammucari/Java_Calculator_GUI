@@ -1,13 +1,18 @@
 package io.github.michelemammucari.calculator;
 
-import com.formdev.flatlaf.FlatDarkLaf;
 import javax.swing.SwingUtilities;
 
-public class Main {
+public final class Main {
+
+    private Main() {
+    }
+
     public static void main(String[] args) {
+        // Must be set before AWT starts: it is the name shown in the macOS menu bar.
+        System.setProperty("apple.awt.application.name", "Calcolatrice");
         SwingUtilities.invokeLater(() -> {
-            FlatDarkLaf.setup();
-            new Calculator().frame.setVisible(true);
+            Theme.DARK.apply();
+            new CalculatorFrame(Theme.DARK).setVisible(true);
         });
     }
 }

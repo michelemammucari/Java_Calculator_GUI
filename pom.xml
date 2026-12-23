@@ -51,7 +51,8 @@
         <version>3.16.0</version>
         <configuration>
           <compilerArgs>
-            <arg>-Xlint:all</arg>
+            <!-- The windows are never serialized. -->
+            <arg>-Xlint:all,-serial</arg>
           </compilerArgs>
         </configuration>
       </plugin>

@@ -5,10 +5,29 @@ import java.math.MathContext;
 
 /** The four operations offered by the calculator. */
 public enum Operation {
-    ADD, SUBTRACT, MULTIPLY, DIVIDE;
+    ADD("+", "Somma"),
+    SUBTRACT("−", "Sottrazione"),
+    MULTIPLY("×", "Moltiplicazione"),
+    DIVIDE("÷", "Divisione");
 
     /** Enough digits to keep everyday decimal results exact. */
     private static final MathContext PRECISION = MathContext.DECIMAL128;
+
+    private final String symbol;
+    private final String displayName;
+
+    Operation(String symbol, String displayName) {
+        this.symbol = symbol;
+        this.displayName = displayName;
+    }
+
+    public String symbol() {
+        return symbol;
+    }
+
+    public String displayName() {
+        return displayName;
+    }
 
     /**
      * @throws ArithmeticException when dividing by zero
