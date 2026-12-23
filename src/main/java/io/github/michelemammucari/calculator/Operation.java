@@ -1,3 +1,5 @@
+package io.github.michelemammucari.calculator;
+
 import java.math.BigDecimal;
 import java.math.MathContext;
 

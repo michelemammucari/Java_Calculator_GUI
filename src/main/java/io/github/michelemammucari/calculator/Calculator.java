@@ -1,3 +1,5 @@
+package io.github.michelemammucari.calculator;
+
 import javax.swing.*;
 import java.awt.*;
 import java.math.BigDecimal;
