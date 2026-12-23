@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.math.BigDecimal;
 
 public class Calculator {
     JFrame frame = new JFrame();
@@ -26,9 +27,9 @@ public class Calculator {
     }
 
     private void calculate(Operation operation) {
-        double n1 = Double.parseDouble(tf1.getText());
-        double n2 = Double.parseDouble(tf2.getText());
-        tf3.setText(String.valueOf(operation.apply(n1, n2)));
+        BigDecimal n1 = DecimalText.parse(tf1.getText()).orElseThrow();
+        BigDecimal n2 = DecimalText.parse(tf2.getText()).orElseThrow();
+        tf3.setText(DecimalText.format(operation.apply(n1, n2)));
     }
 
     private void buildLayout() {
